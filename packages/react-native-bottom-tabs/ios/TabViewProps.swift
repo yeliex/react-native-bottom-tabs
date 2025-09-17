@@ -44,6 +44,11 @@ struct IdentifiablePlatformView: Identifiable, Equatable {
   }
 }
 
+struct SearchableProps {
+  var placement: SearchFieldPlacement?
+  var prompt: String?
+}
+
 /**
  Props that component accepts. SwiftUI view gets re-rendered when ObservableObject changes.
  */
@@ -66,6 +71,7 @@ class TabViewProps: ObservableObject {
   @Published var fontFamily: String?
   @Published var fontWeight: String?
   @Published var tabBarHidden: Bool = false
+  @Published var searchable: SearchableProps?
 
   var selectedActiveTintColor: PlatformColor? {
     if let selectedPage,

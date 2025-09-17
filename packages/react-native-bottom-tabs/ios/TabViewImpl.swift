@@ -6,6 +6,8 @@ import SwiftUI
 /// SwiftUI implementation of TabView used to render React Native views.
 struct TabViewImpl: View {
   @ObservedObject var props: TabViewProps
+  @State private var searchText = ""
+  
   #if os(macOS)
     @Weak var tabBar: NSTabView?
   #else
@@ -37,9 +39,10 @@ struct TabViewImpl: View {
   var onLongPress: (_ key: String) -> Void
   var onLayout: (_ size: CGSize) -> Void
   var onTabBarMeasured: (_ height: Int) -> Void
+  var onSearchChange: (_ text: String) -> Void
 
   var body: some View {
-    tabContent
+    var tab = tabContent
       .tabBarMinimizeBehavior(props.minimizeBehavior)
       #if !os(tvOS) && !os(macOS) && !os(visionOS)
         .onTabItemEvent { index, isLongPress in
@@ -88,6 +91,18 @@ struct TabViewImpl: View {
           onSelect(newValue)
         #endif
       }
+  
+    if #available(iOS 26, macOS 26, visionOS 26, tvOS 26, watchOS 26, *) {
+      tab.searchable(
+        text: $searchText,
+        placement: props.searchable?.placement ?? SearchFieldPlacement.automatic,
+        prompt: props.searchable?.prompt.map {
+          Text($0)
+        }
+      ).onChange(of: searchText) { newValue in
+        onSearchChange(String(newValue))
+      }
+    }
   }
 
   func emitHapticFeedback(longPress: Bool = false) {

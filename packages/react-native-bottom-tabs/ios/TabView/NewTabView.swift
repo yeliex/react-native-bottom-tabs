@@ -26,12 +26,20 @@ struct NewTabView: AnyTabView {
               updateTabBarAppearance: updateTabBarAppearance,
               onSelect: onSelect
             )
-
+            
+            let childView = RepresentableView(view: child.view)
+              .ignoresSafeArea(.container, edges: .all)
+              .tabAppear(using: context)
+              .hideTabBar(props.tabBarHidden)
+            
             Tab(value: tabData.key, role: tabData.role?.convert()) {
-              RepresentableView(view: child.view)
-                .ignoresSafeArea(.container, edges: .all)
-                .tabAppear(using: context)
-                .hideTabBar(props.tabBarHidden)
+              if let role = tabData.role, role == .search {
+                NavigationStack {
+                  childView
+                }
+              } else {
+                childView
+              }
             } label: {
               TabItem(
                 title: tabData.title,

@@ -118,7 +118,7 @@ using namespace facebook::react;
   if (oldViewProps.sidebarAdaptable != newViewProps.sidebarAdaptable) {
     _tabViewProvider.sidebarAdaptable = newViewProps.sidebarAdaptable;
   }
-  
+
   if (oldViewProps.minimizeBehavior != newViewProps.minimizeBehavior) {
     _tabViewProvider.minimizeBehavior = RCTNSStringFromString(newViewProps.minimizeBehavior);
   }
@@ -235,6 +235,15 @@ NSArray* convertItemsToArray(const std::vector<RNCTabViewItemsStruct>& items) {
     eventEmitter->onNativeLayout(RNCTabViewEventEmitter::OnNativeLayout {
       .height = size.height,
       .width = size.width
+    });
+  }
+}
+
+- (void)onSearchChangeWithText:(NSString *)text reactTag:(NSNumber *)reactTag {
+  auto eventEmitter = std::static_pointer_cast<const RNCTabViewEventEmitter>(_eventEmitter);
+  if (eventEmitter) {
+    eventEmitter->onSearchChange(RNCTabViewEventEmitter::OnSearchChange {
+      .text = [text cStringUsingEncoding:kCFStringEncodingUTF8]
     });
   }
 }

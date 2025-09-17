@@ -45,6 +45,7 @@ public final class TabInfo: NSObject {
   func onLongPress(key: String, reactTag: NSNumber?)
   func onTabBarMeasured(height: Int, reactTag: NSNumber?)
   func onLayout(size: CGSize, reactTag: NSNumber?)
+  func onSearchChange(text: String, reactTag: NSNumber?)
 }
 
 @objc public class TabViewProvider: PlatformView {
@@ -59,7 +60,8 @@ public final class TabInfo: NSObject {
   @objc var onTabLongPress: RCTDirectEventBlock?
   @objc var onTabBarMeasured: RCTDirectEventBlock?
   @objc var onNativeLayout: RCTDirectEventBlock?
-
+  @objc var onSearchChange: RCTDirectEventBlock?
+  
   @objc public var icons: NSArray? {
     didSet {
       loadIcons(icons)
@@ -205,6 +207,8 @@ public final class TabInfo: NSObject {
       self.delegate?.onLayout(size: size, reactTag: self.reactTag)
     } onTabBarMeasured: { height in
       self.delegate?.onTabBarMeasured(height: height, reactTag: self.reactTag)
+    } onSearchChange: { text in
+      self.delegate?.onSearchChange(text: text, reactTag: self.reactTag)
     })
 
     if let hostingController = self.hostingController, let parentViewController = reactViewController() {
